@@ -27,12 +27,11 @@
       <File Id="CalendarAppExe" Source="$(var.PublishDir)\CalendarApp.exe" KeyPath="yes" />
     </Component>
 
-    <!-- Console app: the shortcut opens a terminal window that stays open. -->
     <Component Id="StartMenuShortcut" Directory="AppMenuFolder">
       <Shortcut Id="AppShortcut"
-                Name="CalendarApp – aktuell vecka"
-                Target="[System64Folder]cmd.exe"
-                Arguments="/k &quot;[#CalendarAppExe]&quot;"
+                Name="CalendarApp"
+                Description="Visar dagens datum och vecka"
+                Target="[#CalendarAppExe]"
                 WorkingDirectory="INSTALLFOLDER" />
       <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
       <RegistryValue Root="HKCU" Key="Software\Fannie\CalendarApp"

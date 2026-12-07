@@ -1,0 +1,29 @@
+<Application x:Class="Calendar.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <!-- Pastel palette -->
+    <Color x:Key="SkyTop">#DDEBFF</Color>
+    <Color x:Key="SkyBottom">#FCE4F1</Color>
+    <SolidColorBrush x:Key="InkBrush" Color="#4A4458" />
+    <SolidColorBrush x:Key="InkSoftBrush" Color="#7C7491" />
+    <SolidColorBrush x:Key="BubbleBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BodyBrush" Color="#FFF6D9" />
+    <SolidColorBrush x:Key="HeaderBrush" Color="#FFB5C8" />
+    <SolidColorBrush x:Key="CheekBrush" Color="#FFA8B8" />
+    <SolidColorBrush x:Key="RingBrush" Color="#B9A8E6" />
+    <SolidColorBrush x:Key="TodayBrush" Color="#FF9EB8" />
+
+    <!-- One pastel colour per weekday, Monday first. -->
+    <x:Array x:Key="DayBrushes" Type="SolidColorBrush">
+      <SolidColorBrush Color="#C9E4FF" />
+      <SolidColorBrush Color="#D4F5DD" />
+      <SolidColorBrush Color="#FFF1BF" />
+      <SolidColorBrush Color="#FFD9C2" />
+      <SolidColorBrush Color="#E6D9FF" />
+      <SolidColorBrush Color="#FFD6E8" />
+      <SolidColorBrush Color="#CFF3F0" />
+    </x:Array>
+  </Application.Resources>
+</Application>

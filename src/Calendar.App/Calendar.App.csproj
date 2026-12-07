@@ -1,10 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
     <RootNamespace>Calendar.App</RootNamespace>
     <AssemblyName>CalendarApp</AssemblyName>
-    <!-- Swedish (sv-SE) day names require full globalization data. -->
+    <!-- Swedish (sv-SE) day and month names require full globalization data. -->
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 
