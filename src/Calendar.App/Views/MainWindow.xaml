@@ -1,0 +1,194 @@
+<Window x:Class="Calendar.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Calendar.App.ViewModels"
+        xmlns:conv="clr-namespace:Calendar.App.Converters"
+        Title="CalendarApp"
+        Width="780" Height="480"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
+
+  <Window.Resources>
+    <conv:IndexToItemConverter x:Key="IndexToItem" />
+  </Window.Resources>
+
+  <Window.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Offset="0" Color="{StaticResource SkyTop}" />
+      <GradientStop Offset="1" Color="{StaticResource SkyBottom}" />
+    </LinearGradientBrush>
+  </Window.Background>
+
+  <!-- Animations: the character bobs up and down, waves and blinks. -->
+  <Window.Triggers>
+    <EventTrigger RoutedEvent="Window.Loaded">
+      <BeginStoryboard>
+        <Storyboard>
+          <DoubleAnimation Storyboard.TargetName="BobTransform" Storyboard.TargetProperty="Y"
+                           From="0" To="-8" Duration="0:0:1.2" AutoReverse="True" RepeatBehavior="Forever">
+            <DoubleAnimation.EasingFunction>
+              <SineEase EasingMode="EaseInOut" />
+            </DoubleAnimation.EasingFunction>
+          </DoubleAnimation>
+          <DoubleAnimation Storyboard.TargetName="WaveTransform" Storyboard.TargetProperty="Angle"
+                           From="-15" To="20" Duration="0:0:0.6" AutoReverse="True" RepeatBehavior="Forever">
+            <DoubleAnimation.EasingFunction>
+              <SineEase EasingMode="EaseInOut" />
+            </DoubleAnimation.EasingFunction>
+          </DoubleAnimation>
+          <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BlinkTransform" Storyboard.TargetProperty="ScaleY"
+                                         Duration="0:0:4" RepeatBehavior="Forever">
+            <DiscreteDoubleKeyFrame KeyTime="0:0:3.7" Value="1" />
+            <LinearDoubleKeyFrame KeyTime="0:0:3.8" Value="0.1" />
+            <LinearDoubleKeyFrame KeyTime="0:0:3.9" Value="1" />
+          </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+      </BeginStoryboard>
+    </EventTrigger>
+  </Window.Triggers>
+
+  <Grid>
+    <!-- Soft decorative bubbles in the background -->
+    <Canvas IsHitTestVisible="False">
+      <Ellipse Canvas.Left="-40" Canvas.Top="-30" Width="160" Height="160" Fill="#FFF1BF" Opacity="0.6" />
+      <Ellipse Canvas.Left="660" Canvas.Top="20" Width="90" Height="90" Fill="#D4F5DD" Opacity="0.7" />
+      <Ellipse Canvas.Left="600" Canvas.Top="300" Width="200" Height="200" Fill="#E6D9FF" Opacity="0.5" />
+      <Ellipse Canvas.Left="250" Canvas.Top="12" Width="34" Height="34" Fill="#FFD6E8" Opacity="0.8" />
+      <Ellipse Canvas.Left="30" Canvas.Top="330" Width="60" Height="60" Fill="#C9E4FF" Opacity="0.8" />
+    </Canvas>
+
+    <Grid Margin="32,28,32,24">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+
+      <!-- The character: a little calendar page -->
+      <Canvas Width="200" Height="240" VerticalAlignment="Center">
+        <Canvas.RenderTransform>
+          <TranslateTransform x:Name="BobTransform" />
+        </Canvas.RenderTransform>
+
+        <Ellipse Canvas.Left="40" Canvas.Top="222" Width="120" Height="14" Fill="#4A4458" Opacity="0.08" />
+
+        <!-- Legs -->
+        <Rectangle Canvas.Left="64" Canvas.Top="188" Width="22" Height="32" RadiusX="11" RadiusY="11"
+                   Fill="{StaticResource RingBrush}" Stroke="{StaticResource InkBrush}" StrokeThickness="3" />
+        <Rectangle Canvas.Left="114" Canvas.Top="188" Width="22" Height="32" RadiusX="11" RadiusY="11"
+                   Fill="{StaticResource RingBrush}" Stroke="{StaticResource InkBrush}" StrokeThickness="3" />
+
+        <!-- Left arm, resting -->
+        <Rectangle Canvas.Left="18" Canvas.Top="104" Width="20" Height="58" RadiusX="10" RadiusY="10"
+                   Fill="{StaticResource HeaderBrush}" Stroke="{StaticResource InkBrush}" StrokeThickness="3"
+                   RenderTransformOrigin="0.5,0.1">
+          <Rectangle.RenderTransform>
+            <RotateTransform Angle="20" />
+          </Rectangle.RenderTransform>
+        </Rectangle>
+
+        <!-- Right arm, waving -->
+        <Rectangle Canvas.Left="160" Canvas.Top="58" Width="20" Height="58" RadiusX="10" RadiusY="10"
+                   Fill="{StaticResource HeaderBrush}" Stroke="{StaticResource InkBrush}" StrokeThickness="3"
+                   RenderTransformOrigin="0.5,0.9">
+          <Rectangle.RenderTransform>
+            <RotateTransform x:Name="WaveTransform" />
+          </Rectangle.RenderTransform>
+        </Rectangle>
+
+        <!-- Body with a pink header that shows the week number -->
+        <Border Canvas.Left="30" Canvas.Top="30" Width="140" Height="168" CornerRadius="30"
+                Background="{StaticResource BodyBrush}" BorderBrush="{StaticResource InkBrush}" BorderThickness="3">
+          <Border VerticalAlignment="Top" Height="52" CornerRadius="27,27,0,0"
+                  Background="{StaticResource HeaderBrush}" BorderBrush="{StaticResource InkBrush}"
+                  BorderThickness="0,0,0,3">
+            <TextBlock Text="{Binding WeekNumber, StringFormat='v. {0}'}" FontSize="22" FontWeight="Bold"
+                       Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Margin="0,6,0,0" />
+          </Border>
+        </Border>
+
+        <!-- Calendar rings -->
+        <Rectangle Canvas.Left="62" Canvas.Top="16" Width="14" Height="30" RadiusX="7" RadiusY="7"
+                   Fill="{StaticResource RingBrush}" Stroke="{StaticResource InkBrush}" StrokeThickness="3" />
+        <Rectangle Canvas.Left="124" Canvas.Top="16" Width="14" Height="30" RadiusX="7" RadiusY="7"
+                   Fill="{StaticResource RingBrush}" Stroke="{StaticResource InkBrush}" StrokeThickness="3" />
+
+        <!-- Face -->
+        <Canvas Width="200" Height="240" RenderTransformOrigin="0.5,0.48">
+          <Canvas.RenderTransform>
+            <ScaleTransform x:Name="BlinkTransform" />
+          </Canvas.RenderTransform>
+          <Ellipse Canvas.Left="70" Canvas.Top="104" Width="16" Height="20" Fill="{StaticResource InkBrush}" />
+          <Ellipse Canvas.Left="114" Canvas.Top="104" Width="16" Height="20" Fill="{StaticResource InkBrush}" />
+          <Ellipse Canvas.Left="74" Canvas.Top="107" Width="6" Height="6" Fill="White" />
+          <Ellipse Canvas.Left="118" Canvas.Top="107" Width="6" Height="6" Fill="White" />
+        </Canvas>
+        <Ellipse Canvas.Left="50" Canvas.Top="128" Width="22" Height="13" Fill="{StaticResource CheekBrush}" Opacity="0.8" />
+        <Ellipse Canvas.Left="128" Canvas.Top="128" Width="22" Height="13" Fill="{StaticResource CheekBrush}" Opacity="0.8" />
+        <Path Data="M 88,136 Q 100,152 112,136" Stroke="{StaticResource InkBrush}" StrokeThickness="3"
+              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+      </Canvas>
+
+      <!-- Speech bubble -->
+      <Grid Grid.Column="1" VerticalAlignment="Center" Margin="28,0,0,0">
+        <Path Data="M 0,0 L 26,-14 L 26,14 Z" Fill="{StaticResource BubbleBrush}"
+              HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-22,0,0,0" />
+        <Border Background="{StaticResource BubbleBrush}" CornerRadius="28" Padding="30,22">
+          <Border.Effect>
+            <DropShadowEffect Color="#B9A8E6" BlurRadius="24" ShadowDepth="4" Opacity="0.35" />
+          </Border.Effect>
+          <StackPanel>
+            <TextBlock Text="Hej! Idag är det" FontSize="18" Foreground="{StaticResource InkSoftBrush}" />
+            <TextBlock Text="{Binding TodayText}" FontFamily="Segoe Print, Segoe UI" FontSize="30"
+                       FontWeight="Bold" Foreground="{StaticResource InkBrush}" TextWrapping="Wrap"
+                       Margin="0,2,0,2" />
+            <TextBlock Text="{Binding WeekText}" FontSize="20" Foreground="{StaticResource InkBrush}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Week strip, Monday first -->
+      <ItemsControl Grid.Row="1" Grid.ColumnSpan="2" ItemsSource="{Binding Days}" Focusable="False"
+                    Margin="0,18,0,0">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Rows="1" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="{x:Type vm:DayViewModel}">
+            <Border x:Name="Pill" Width="74" Height="80" CornerRadius="22" BorderThickness="3"
+                    BorderBrush="Transparent" RenderTransformOrigin="0.5,0.5"
+                    Background="{Binding DayIndex, Converter={StaticResource IndexToItem},
+                                 ConverterParameter={StaticResource DayBrushes}}">
+              <Border.RenderTransform>
+                <ScaleTransform />
+              </Border.RenderTransform>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding ShortName}" FontSize="14" HorizontalAlignment="Center"
+                           Foreground="{StaticResource InkSoftBrush}" />
+                <TextBlock Text="{Binding DayNumber}" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"
+                           Foreground="{StaticResource InkBrush}" />
+              </StackPanel>
+            </Border>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding IsToday}" Value="True">
+                <Setter TargetName="Pill" Property="BorderBrush" Value="{StaticResource TodayBrush}" />
+                <Setter TargetName="Pill" Property="RenderTransform">
+                  <Setter.Value>
+                    <ScaleTransform ScaleX="1.12" ScaleY="1.12" />
+                  </Setter.Value>
+                </Setter>
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </Grid>
+</Window>

@@ -1,6 +1,6 @@
 # CalendarApp
 
-Konsolprogram som visar **aktuell vecka i Sverige** (ISO 8601: måndag–söndag,
+Lekfullt Windows-program där en liten figur berättar **dagens datum och aktuell vecka i Sverige** (ISO 8601: måndag–söndag,
 vecka 1 = veckan med årets första torsdag), beräknat i svensk tid (Europe/Stockholm).
 
 ## Struktur
@@ -8,8 +8,8 @@ vecka 1 = veckan med årets första torsdag), beräknat i svensk tid (Europe/Sto
 ```
 Calendar.sln
 ├── src/
-│   ├── Calendar.Core/        Logik (ingen I/O) – veckoberäkning, tidszon, formatering
-│   └── Calendar.App/         Konsolprogrammet (CalendarApp.exe), kopplar ihop allt
+│   ├── Calendar.Core/        Logik (inget UI) – veckoberäkning, tidszon, svenska texter
+│   └── Calendar.App/         WPF-programmet (CalendarApp.exe): figur, pratbubbla, veckoremsa
 ├── tests/
 │   └── Calendar.Core.Tests/  xUnit-tester
 ├── installer/

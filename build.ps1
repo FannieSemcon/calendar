@@ -46,7 +46,7 @@ function Invoke-Package {
     Invoke-Step 'Publish' {
         dotnet publish (Join-Path $Root 'src\Calendar.App\Calendar.App.csproj') `
             -c $Configuration -r win-x64 --self-contained true `
-            -p:PublishSingleFile=true -p:Version=$Version -o $PublishDir
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$Version -o $PublishDir
     }
     Invoke-Step 'MSI' {
         dotnet build (Join-Path $Root 'installer\Calendar.Installer\Calendar.Installer.wixproj') `
