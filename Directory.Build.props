@@ -1,0 +1,15 @@
+<Project>
+  <!-- Shared settings for all C# projects in the solution. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <Company>Semcon</Company>
+    <Product>CalendarApp</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>

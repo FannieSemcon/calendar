@@ -1,0 +1,43 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <!-- UpgradeCode must NEVER change – it links all versions together for upgrades. -->
+  <Package Name="CalendarApp"
+           Manufacturer="Semcon"
+           Version="$(var.ProductVersion)"
+           UpgradeCode="6B1E3C2A-4F7D-4E8B-9A51-2C7D8E0F1A34"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="En nyare version av CalendarApp är redan installerad." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="CalendarApp" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppMenuFolder" Name="CalendarApp" />
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="CalendarApp">
+      <ComponentRef Id="AppExe" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+
+    <Component Id="AppExe" Directory="INSTALLFOLDER">
+      <File Id="CalendarAppExe" Source="$(var.PublishDir)\CalendarApp.exe" KeyPath="yes" />
+    </Component>
+
+    <!-- Console app: the shortcut opens a terminal window that stays open. -->
+    <Component Id="StartMenuShortcut" Directory="AppMenuFolder">
+      <Shortcut Id="AppShortcut"
+                Name="CalendarApp – aktuell vecka"
+                Target="[System64Folder]cmd.exe"
+                Arguments="/k &quot;[#CalendarAppExe]&quot;"
+                WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\Semcon\CalendarApp"
+                     Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+
+  </Package>
+</Wix>

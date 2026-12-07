@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Calendar.App</RootNamespace>
+    <AssemblyName>CalendarApp</AssemblyName>
+    <!-- Swedish (sv-SE) day names require full globalization data. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Calendar.Core\Calendar.Core.csproj" />
+  </ItemGroup>
+
+</Project>
