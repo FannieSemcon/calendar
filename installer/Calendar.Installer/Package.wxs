@@ -2,7 +2,7 @@
 
   <!-- UpgradeCode must NEVER change – it links all versions together for upgrades. -->
   <Package Name="CalendarApp"
-           Manufacturer="Semcon"
+           Manufacturer="Fannie"
            Version="$(var.ProductVersion)"
            UpgradeCode="6B1E3C2A-4F7D-4E8B-9A51-2C7D8E0F1A34"
            Scope="perMachine">
@@ -35,7 +35,7 @@
                 Arguments="/k &quot;[#CalendarAppExe]&quot;"
                 WorkingDirectory="INSTALLFOLDER" />
       <RemoveFolder Id="RemoveAppMenuFolder" On="uninstall" />
-      <RegistryValue Root="HKCU" Key="Software\Semcon\CalendarApp"
+      <RegistryValue Root="HKCU" Key="Software\Fannie\CalendarApp"
                      Name="installed" Type="integer" Value="1" KeyPath="yes" />
     </Component>
 
