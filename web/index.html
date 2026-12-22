@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalendarApp</title>
+  <style>
+    :root {
+      --ink: #4A4458;
+      --ink-soft: #7C7491;
+      --body: #FFF6D9;
+      --header: #FFB5C8;
+      --cheek: #FFA8B8;
+      --ring: #B9A8E6;
+      --today: #FF9EB8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, #DDEBFF, #FCE4F1) fixed;
+      overflow-x: hidden;
+    }
+
+    /* Soft decorative bubbles in the background */
+    .bubble {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .scene {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .character {
+      flex: none;
+      width: 200px;
+      height: 240px;
+      animation: bob 1.2s ease-in-out infinite alternate;
+    }
+
+    .wave {
+      transform-origin: 170px 110px;
+      animation: wave 0.6s ease-in-out infinite alternate;
+    }
+
+    .eyes {
+      transform-origin: 100px 115px;
+      animation: blink 4s linear infinite;
+    }
+
+    .speech {
+      position: relative;
+      flex: 1;
+      background: #fff;
+      border-radius: 28px;
+      padding: 22px 30px;
+      box-shadow: 0 4px 24px rgba(185, 168, 230, 0.35);
+    }
+
+    .speech::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 14px solid transparent;
+      border-left-width: 0;
+      border-right: 26px solid #fff;
+    }
+
+    .speech p { margin: 0; }
+    .hello { font-size: 18px; color: var(--ink-soft); }
+    .today {
+      font-family: "Segoe Print", "Comic Sans MS", "Segoe UI", cursive;
+      font-size: 30px;
+      font-weight: bold;
+      margin: 2px 0 !important;
+    }
+    .week { font-size: 20px; }
+
+    .days {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      padding: 0;
+      margin: 28px 0 0;
+    }
+
+    .days li {
+      height: 80px;
+      border-radius: 22px;
+      border: 3px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .days .name { font-size: 14px; color: var(--ink-soft); }
+    .days .number { font-size: 26px; font-weight: bold; }
+    .days .is-today { border-color: var(--today); transform: scale(1.12); }
+
+    @keyframes bob { to { transform: translateY(-8px); } }
+    @keyframes wave { from { transform: rotate(-15deg); } to { transform: rotate(20deg); } }
+    @keyframes blink {
+      0%, 92.5%, 97.5%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @media (max-width: 600px) {
+      .scene { flex-direction: column; }
+      .speech { width: 100%; text-align: center; }
+      .speech::before { display: none; }
+      .today { font-size: 24px; }
+      .days { gap: 5px; }
+      .days li { height: 64px; border-radius: 16px; }
+      .days .name { font-size: 12px; }
+      .days .number { font-size: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .character, .wave, .eyes { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubble" style="left:-40px; top:-30px; width:160px; height:160px; background:#FFF1BF; opacity:.6"></div>
+  <div class="bubble" style="right:30px; top:20px; width:90px; height:90px; background:#D4F5DD; opacity:.7"></div>
+  <div class="bubble" style="right:-20px; bottom:-20px; width:200px; height:200px; background:#E6D9FF; opacity:.5"></div>
+  <div class="bubble" style="left:30%; top:12px; width:34px; height:34px; background:#FFD6E8; opacity:.8"></div>
+  <div class="bubble" style="left:30px; bottom:90px; width:60px; height:60px; background:#C9E4FF; opacity:.8"></div>
+
+  <main>
+    <div class="scene">
+      <!-- The character: a little calendar page -->
+      <svg class="character" viewBox="0 0 200 240" role="img" aria-label="En glad liten kalenderfigur som vinkar">
+        <ellipse cx="100" cy="229" rx="60" ry="7" fill="#4A4458" opacity="0.08" />
+
+        <!-- Legs -->
+        <rect x="64" y="188" width="22" height="32" rx="11" fill="#B9A8E6" stroke="#4A4458" stroke-width="3" />
+        <rect x="114" y="188" width="22" height="32" rx="11" fill="#B9A8E6" stroke="#4A4458" stroke-width="3" />
+
+        <!-- Left arm, resting -->
+        <rect x="18" y="104" width="20" height="58" rx="10" fill="#FFB5C8" stroke="#4A4458" stroke-width="3"
+              transform="rotate(20 28 110)" />
+
+        <!-- Right arm, waving -->
+        <rect class="wave" x="160" y="58" width="20" height="58" rx="10" fill="#FFB5C8" stroke="#4A4458" stroke-width="3" />
+
+        <!-- Body with a pink header that shows the week number -->
+        <rect x="30" y="30" width="140" height="168" rx="30" fill="#FFF6D9" stroke="#4A4458" stroke-width="3" />
+        <path d="M 31.5,82 V 60 A 28.5,28.5 0 0 1 60,31.5 H 140 A 28.5,28.5 0 0 1 168.5,60 V 82 Z" fill="#FFB5C8" />
+        <line x1="30" y1="82" x2="170" y2="82" stroke="#4A4458" stroke-width="3" />
+        <text id="week-badge" x="100" y="70" text-anchor="middle" font-size="22" font-weight="bold" fill="#fff"></text>
+
+        <!-- Calendar rings -->
+        <rect x="62" y="16" width="14" height="30" rx="7" fill="#B9A8E6" stroke="#4A4458" stroke-width="3" />
+        <rect x="124" y="16" width="14" height="30" rx="7" fill="#B9A8E6" stroke="#4A4458" stroke-width="3" />
+
+        <!-- Face -->
+        <g class="eyes">
+          <ellipse cx="78" cy="114" rx="8" ry="10" fill="#4A4458" />
+          <ellipse cx="122" cy="114" rx="8" ry="10" fill="#4A4458" />
+          <circle cx="77" cy="110" r="3" fill="#fff" />
+          <circle cx="121" cy="110" r="3" fill="#fff" />
+        </g>
+        <ellipse cx="61" cy="134.5" rx="11" ry="6.5" fill="#FFA8B8" opacity="0.8" />
+        <ellipse cx="139" cy="134.5" rx="11" ry="6.5" fill="#FFA8B8" opacity="0.8" />
+        <path d="M 88,136 Q 100,152 112,136" fill="none" stroke="#4A4458" stroke-width="3" stroke-linecap="round" />
+      </svg>
+
+      <!-- Speech bubble -->
+      <div class="speech" aria-live="polite">
+        <p class="hello">Hej! Idag är det</p>
+        <p class="today" id="today-text"></p>
+        <p class="week" id="week-text"></p>
+      </div>
+    </div>
+
+    <!-- Week strip, Monday first -->
+    <ol class="days" id="days"></ol>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TIME_ZONE = 'Europe/Stockholm';
+      var DAY_COLORS = ['#C9E4FF', '#D4F5DD', '#FFF1BF', '#FFD9C2', '#E6D9FF', '#FFD6E8', '#CFF3F0'];
+      var MS_PER_DAY = 86400000;
+
+      var partsFormat = new Intl.DateTimeFormat('en-CA', {
+        timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      // Dates below are calendar dates stored as UTC midnight, so they are formatted in UTC.
+      var longDateFormat = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long'
+      });
+      var dayNameFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'UTC', weekday: 'long' });
+
+      /** Today's date in Sweden, as a Date at UTC midnight. */
+      function swedishToday() {
+        var parts = {};
+        partsFormat.formatToParts(new Date()).forEach(function (p) { parts[p.type] = Number(p.value); });
+        return new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
+      }
+
+      /** Monday = 0 ... Sunday = 6. */
+      function dayIndex(date) {
+        return (date.getUTCDay() + 6) % 7;
+      }
+
+      /** ISO 8601 week number: the week that contains the year's first Thursday is week 1. */
+      function isoWeekNumber(date) {
+        var thursday = new Date(date.getTime() + (3 - dayIndex(date)) * MS_PER_DAY);
+        var yearStart = Date.UTC(thursday.getUTCFullYear(), 0, 1);
+        return Math.floor((thursday.getTime() - yearStart) / MS_PER_DAY / 7) + 1;
+      }
+
+      function shortDayName(date) {
+        var name = dayNameFormat.format(date);
+        return name.charAt(0).toUpperCase() + name.slice(1, 3);
+      }
+
+      var shownDate = null;
+
+      /** Redraws the page. Does nothing if the date has not changed. */
+      function refresh() {
+        var today = swedishToday();
+        if (shownDate === today.getTime()) {
+          return;
+        }
+        shownDate = today.getTime();
+
+        var week = isoWeekNumber(today);
+        document.getElementById('today-text').textContent = longDateFormat.format(today);
+        document.getElementById('week-text').textContent = 'och vi är i vecka ' + week + '!';
+        document.getElementById('week-badge').textContent = 'v. ' + week;
+
+        var monday = today.getTime() - dayIndex(today) * MS_PER_DAY;
+        var list = document.getElementById('days');
+        list.textContent = '';
+        for (var i = 0; i < 7; i++) {
+          var day = new Date(monday + i * MS_PER_DAY);
+          var item = document.createElement('li');
+          item.style.background = DAY_COLORS[i];
+          if (day.getTime() === today.getTime()) {
+            item.className = 'is-today';
+            item.setAttribute('aria-current', 'date');
+          }
+
+          var name = document.createElement('span');
+          name.className = 'name';
+          name.textContent = shortDayName(day);
+          var number = document.createElement('span');
+          number.className = 'number';
+          number.textContent = day.getUTCDate();
+
+          item.appendChild(name);
+          item.appendChild(number);
+          list.appendChild(item);
+        }
+      }
+
+      refresh();
+      // Keep the page correct if it is left open past midnight.
+      setInterval(refresh, 60000);
+      document.addEventListener('visibilitychange', refresh);
+    })();
+  </script>
+</body>
+</html>
