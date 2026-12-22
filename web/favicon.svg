@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The calendar character's head, simplified so it stays readable at 16 px. -->
+  <rect x="6" y="10" width="52" height="50" rx="13" fill="#FFF6D9" />
+  <path d="M 6,27 V 23 A 13,13 0 0 1 19,10 H 45 A 13,13 0 0 1 58,23 V 27 Z" fill="#FFB5C8" />
+  <rect x="6" y="10" width="52" height="50" rx="13" fill="none" stroke="#4A4458" stroke-width="3.5" />
+  <line x1="6" y1="27" x2="58" y2="27" stroke="#4A4458" stroke-width="3" />
+
+  <!-- Calendar rings -->
+  <rect x="18" y="3" width="8" height="15" rx="4" fill="#B9A8E6" stroke="#4A4458" stroke-width="3" />
+  <rect x="38" y="3" width="8" height="15" rx="4" fill="#B9A8E6" stroke="#4A4458" stroke-width="3" />
+
+  <!-- Face -->
+  <ellipse cx="23" cy="40" rx="4.5" ry="5.5" fill="#4A4458" />
+  <ellipse cx="41" cy="40" rx="4.5" ry="5.5" fill="#4A4458" />
+  <circle cx="22.2" cy="37.8" r="2" fill="#fff" />
+  <circle cx="40.2" cy="37.8" r="2" fill="#fff" />
+  <ellipse cx="14.5" cy="48" rx="4.5" ry="3" fill="#FFA8B8" />
+  <ellipse cx="49.5" cy="48" rx="4.5" ry="3" fill="#FFA8B8" />
+  <path d="M 26,48 Q 32,55 38,48" fill="none" stroke="#4A4458" stroke-width="3" stroke-linecap="round" />
+</svg>
